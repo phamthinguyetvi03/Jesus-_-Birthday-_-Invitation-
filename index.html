@@ -1,61 +1,310 @@
-# Jesus-_-Birthday-_-Invitation-
-Special Christmas Project 
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#9f2637">
-<title>Christmas Invitation 🎄</title>
+<meta name="theme-color" content="#12241b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --cranberry: #7a1f2b;
+  --cranberry-dark: #4f121a;
+  --forest: #1f3b2e;
+  --forest-dark: #12241b;
+  --brown: #8b4e2f;
+  --brown-dark: #5c311b;
+  --cream: #f2e4d1;
+  --cream-light: #faf2e6;
+  --cream-dark: #dfd0bc;
+  --muted: #715e50;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "DotGothic16", sans-serif !important;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 16px;
+  overflow-x: hidden;
+  color: var(--cream);
+  background-color: var(--forest-dark);
+  background-image:
+    radial-gradient(var(--cream) 2px, transparent 2.5px),
+    radial-gradient(var(--brown) 2px, transparent 2.5px),
+    radial-gradient(var(--cream) 1px, transparent 2px),
+    linear-gradient(
+      to bottom,
+      var(--forest-dark),
+      var(--forest) 70%,
+      var(--cranberry-dark)
+    );
+  background-size:
+    90px 90px,
+    130px 130px,
+    170px 170px,
+    100% 100%;
+  background-position:
+    10px 10px,
+    50px 30px,
+    80px 60px,
+    center;
+}
+
+/* SNOWFALL */
+.snow-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  background: #fff8e9;
+  opacity: 0.9;
+  border-radius: 0;
+  image-rendering: pixelated;
+  box-shadow: 0 0 4px rgba(255,255,255,0.3);
+  animation: snowfall linear infinite;
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -20px, 0);
+  }
+  100% {
+    transform: translate3d(35px, 110vh, 0);
+  }
+}
+
+/* MAIN LAYOUT */
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 35px 0;
+}
+
+.topline {
+  margin-bottom: 16px;
+  color: var(--cream);
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.card {
+  position: relative;
+  padding: 30px;
+  border: 4px solid var(--brown);
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--forest);
+  text-align: center;
+  box-shadow:
+    6px 6px 0 var(--forest-dark),
+    10px 10px 0 var(--cranberry);
+}
+
+.tree {
+  margin: 8px 0;
+  font-size: 3.3rem;
+}
+
+.eyebrow {
+  color: var(--cranberry);
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 13px 0;
+  color: var(--cranberry);
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 12px 0;
+  color: var(--cranberry);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+p {
+  line-height: 1.85;
+}
+
+.sub,
+.smallnote {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.rule {
+  height: 2px;
+  margin: 23px 0;
+  background: var(--brown);
+  opacity: 0.35;
+}
+
+/* BUTTONS */
+button {
+  min-height: 49px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.primary {
+  flex: 1;
+  border: 3px solid var(--cranberry-dark);
+  background: var(--cranberry);
+  color: var(--cream-light);
+  box-shadow: 4px 4px 0 var(--forest-dark);
+}
+
+.secondary {
+  flex: 1;
+  border: 2px solid var(--brown);
+  background: var(--cream-dark);
+  color: var(--forest);
+  box-shadow: 3px 3px 0 var(--brown-dark);
+}
+
+.full {
+  width: 100%;
+  margin-top: 13px;
+}
+
+.option {
+  width: 100%;
+  margin: 7px 0;
+  border: 2px solid var(--brown);
+  background: var(--cream-light);
+  color: var(--forest);
+  text-align: left;
+}
+
+.option.selected {
+  border: 3px solid var(--cranberry);
+  background: #e8d1c0;
+  color: var(--cranberry);
+  box-shadow: 3px 3px 0 var(--cranberry-dark);
+}
+
+/* INPUTS */
+label {
+  display: block;
+  margin: 17px 0 7px;
+  font-size: 0.88rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid var(--brown);
+  border-radius: 3px;
+  background: var(--cream-light);
+  color: var(--forest);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--cranberry);
+  outline: none;
+}
+
+textarea {
+  min-height: 85px;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: var(--cranberry);
+}
 
 /* PIXEL CHRISTMAS PLAN */
-
 .pixel-plan {
-  background: #fff4df;
-  color: #493b36;
-  border: 4px solid #ffffff;
-  border-radius: 0;
   padding: 24px 18px;
+  border: 4px solid var(--brown);
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--forest);
   text-align: center;
-  box-shadow: 5px 5px 0 #080f29,
-              9px 9px 0 #d7ad62;
+  box-shadow:
+    5px 5px 0 var(--forest-dark),
+    9px 9px 0 var(--cranberry);
 }
 
 .pixel-label {
-  color: #a52f4b;
-  font-family: "Courier New", monospace;
+  margin-bottom: 20px;
+  color: var(--cranberry);
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 3px;
-  margin-bottom: 20px;
 }
 
 .pixel-title {
-  color: #a52f4b;
+  margin: 12px 0;
+  color: var(--cranberry);
   font-size: 21px;
   line-height: 1.6;
-  margin: 12px 0;
 }
 
 .pixel-subtitle {
-  color: #88796d;
-  font-family: "Courier New", monospace;
+  margin-bottom: 20px;
+  color: var(--muted);
   font-size: 10px;
   letter-spacing: 1px;
-  margin-bottom: 20px;
 }
 
 .pixel-instruction {
-  background: #e9dfd1;
-  color: #493b36;
-  border: 2px solid #d5c6b5;
+  margin-bottom: 16px;
   padding: 12px 5px;
-  font-family: "Courier New", monospace;
+  border: 2px solid var(--brown);
+  background: var(--cream-dark);
+  color: var(--forest);
   font-size: 11px;
   font-weight: bold;
-  margin-bottom: 16px;
 }
 
 .pixel-activities {
@@ -71,29 +320,29 @@ Special Christmas Project
   gap: 12px;
   margin: 0 !important;
   padding: 14px 10px;
-  background: #fffdf7;
-  border: 3px solid #d8c8b7;
-  box-shadow: 3px 3px 0 #d8c8b7;
+  border: 3px solid var(--brown);
+  background: var(--cream-light);
+  color: var(--forest);
+  box-shadow: 3px 3px 0 var(--brown);
   cursor: pointer;
   text-align: left;
   font-size: 13px !important;
-  color: #493b36;
   transition: background 0.15s;
 }
 
 .pixel-option:has(input:checked) {
-  background: #f8e1e5;
-  border-color: #a52f4b;
-  box-shadow: 3px 3px 0 #762131;
+  border-color: var(--cranberry);
+  background: #e8d1c0;
+  box-shadow: 3px 3px 0 var(--cranberry-dark);
 }
 
 .pixel-option input {
+  flex-shrink: 0;
   width: 17px;
   height: 17px;
   margin: 0;
   padding: 0;
-  flex-shrink: 0;
-  accent-color: #a52f4b;
+  accent-color: var(--cranberry);
 }
 
 .pixel-option span {
@@ -108,309 +357,41 @@ Special Christmas Project
   width: 100%;
   margin-top: 18px;
   padding: 15px 8px;
-  border: 3px solid #762131;
+  border: 3px solid var(--cranberry-dark);
   border-radius: 3px;
-  background: #a52f4b;
-  color: white;
-  font-family: "Courier New", monospace;
-  font-weight: bold;
+  background: var(--cranberry);
+  color: var(--cream-light);
   font-size: 13px;
-  box-shadow: 4px 4px 0 #762131;
-  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 4px 4px 0 var(--forest-dark);
 }
 
 .pixel-confirm:active {
   transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 #762131;
+  box-shadow: 1px 1px 0 var(--forest-dark);
 }
 
 .pixel-error {
   display: none;
-  color: #b33a55;
-  font-size: 11px;
   margin-top: 12px;
+  color: var(--cranberry);
+  font-size: 11px;
 }
 
 .pixel-note {
-  color: #a38d79;
-  font-size: 10px;
   margin-top: 18px;
-}
-
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: #fff9ef;
-
-  font-family:
-    "Yu Gothic",
-    Meiryo,
-    sans-serif;
-
-  background-color: #101b39;
-
-  background-image:
-    /* Pixel stars */
-    radial-gradient(#ffffff 1.5px, transparent 2px),
-    radial-gradient(#f7d995 1.5px, transparent 2px),
-    radial-gradient(#ffffff 1px, transparent 2px),
-
-    /* Snowy ground */
-    linear-gradient(
-      to bottom,
-      transparent 75%,
-      #dce8f4 75%,
-      #f4f7fb 100%
-    ),
-
-    /* Night sky */
-    linear-gradient(
-      to bottom,
-      #101b39,
-      #243d68 70%,
-      #45658b
-    );
-
-  background-size:
-    90px 90px,
-    130px 130px,
-    170px 170px,
-    100% 100%,
-    100% 100%;
-
-  background-position:
-    10px 10px,
-    50px 30px,
-    80px 60px,
-    center,
-    center;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  padding: 22px 14px;
-  overflow-x: hidden;
-}
-
-/* Falling snow */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -100px 0 0;
-  pointer-events: none;
-  z-index: 10;
-
-  background-image:
-    radial-gradient(
-      white 2px,
-      transparent 2.5px
-    ),
-    radial-gradient(
-      #ffffffcc 1.5px,
-      transparent 2px
-    ),
-    radial-gradient(
-      #ffffffaa 2px,
-      transparent 2.5px
-    );
-
-  background-size:
-    100px 100px,
-    150px 150px,
-    220px 220px;
-
-  animation: snowfall 12s linear infinite;
-}
-
-@keyframes snowfall {
-  from {
-    background-position:
-      0 0,
-      50px 0,
-      100px 0;
-  }
-
-  to {
-    background-position:
-      40px 600px,
-      100px 800px,
-      150px 1000px;
-  }
-}
-
-.app {
-  width: min(100%, 520px);
-}
-
-.topline {
-  text-align: center;
-  color: var(--green);
-  font-size: .72rem;
-  letter-spacing: .22em;
-  margin-bottom: 13px;
-}
-
-.card {
-  background: #fff4df;
-  color: #493b36;
-
-  border: 4px solid #ffffff;
-  border-radius: 4px;
-
-  padding: 30px;
-
-  box-shadow:
-    6px 6px 0 #080f29,
-    10px 10px 0 #d7ad62;
-
-  text-align: center;
-  position: relative;
-}
-
-.tree {
-  font-size: 3.3rem;
-  margin: 8px 0;
-}
-
-.eyebrow {
-  font-size: .72rem;
-  letter-spacing: .18em;
-  color: var(--red);
-  font-weight: 700;
-}
-
-.footer {
-  color: #e6eaf5;
-  text-align: center;
-  font-size: .72rem;
-  margin-top: 25px;
-  letter-spacing: .08em;
-}
-
-
-h1 {
-  color: var(--red);
-  font-family: Georgia, serif;
-  font-size: 3rem;
-  line-height: 1.05;
-  margin: 13px 0;
-}
-
-h2 {
-  font-size: 1.6rem;
-  line-height: 1.45;
-  color: var(--red);
-  margin: 12px 0;
-}
-
-p {
-  line-height: 1.85;
-}
-
-.sub {
-  font-size: .88rem;
   color: var(--muted);
+  font-size: 10px;
 }
 
-.math {
-  display: inline-block;
-  background: #f8f0e7;
-  border-radius: 13px;
-  padding: 10px 17px;
-  margin: 13px auto;
-  font-family: Georgia, serif;
+/* SUMMARY */
+#screen [style*="background:#f8f1e9"] {
+  border: 2px solid var(--brown);
+  background: var(--cream-light) !important;
+  color: var(--forest);
 }
 
-.rule {
-  height: 1px;
-  background: #e6d4c0;
-  margin: 23px 0;
-}
-
-.buttons {
-  display: flex;
-  gap: 12px;
-  margin-top: 23px;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-  border: 0;
-  border-radius: 14px;
-  padding: 14px 18px;
-  font-weight: 700;
-  min-height: 49px;
-}
-
-.primary {
-  background: var(--red);
-  color: white;
-  box-shadow: 0 5px 0 #762131;
-  flex: 1;
-}
-
-.secondary {
-  background: #f0e9e1;
-  color: #65564e;
-  border: 1px solid #e4d7ca;
-  flex: 1;
-}
-
-.full {
-  width: 100%;
-  margin-top: 13px;
-}
-
-.option {
-  width: 100%;
-  background: white;
-  color: var(--green);
-  border: 1px solid #cbd9ce;
-  margin: 7px 0;
-  text-align: left;
-}
-
-.option.selected {
-  background: #edf4ee;
-  border: 2px solid var(--green);
-}
-
-label {
-  display: block;
-  text-align: left;
-  font-size: .88rem;
-  font-weight: 700;
-  margin: 17px 0 7px;
-}
-
-input, textarea, select {
-  width: 100%;
-  border: 1px solid #dfd1c3;
-  border-radius: 12px;
-  background: #fffdfa;
-  padding: 13px;
-  font: inherit;
-  color: var(--ink);
-}
-
-textarea {
-  min-height: 85px;
-}
-
-.smallnote {
-  font-size: .76rem;
-  color: var(--muted);
-  margin-top: 15px;
-}
-
+/* RATING */
 .rating {
   display: flex;
   align-items: center;
@@ -418,80 +399,349 @@ textarea {
   margin: 18px 0;
 }
 
-input[type=range] {
-  padding: 0;
-  accent-color: var(--red);
-}
-
 .rating strong {
-  color: var(--red);
   min-width: 52px;
+  color: var(--cranberry);
   font-size: 1.3rem;
 }
 
+/* FOOTER */
 .footer {
-  color: #8b7b70;
-  text-align: center;
-  font-size: .72rem;
   margin-top: 17px;
-  letter-spacing: .08em;
+  color: var(--cream);
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
 }
 
-@media(max-width:380px) {
+/* MOBILE */
+@media (max-width: 380px) {
   .card {
     padding: 22px;
   }
+
+  .app {
+    padding-top: 25px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* =====================================
+   PIXEL REINDEER NPC
+===================================== */
+
+.npc-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 8px 0;
+}
+
+.reindeer {
+  position: relative;
+  flex: 0 0 105px;
+  width: 105px;
+  height: 120px;
+  image-rendering: pixelated;
+  animation: reindeer-bounce 2s ease-in-out infinite;
+}
+
+.reindeer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  shape-rendering: crispEdges;
+}
+
+@keyframes reindeer-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.npc-dialogue {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 18px;
+  padding: 13px 12px;
+  border: 3px solid var(--brown);
+  background: var(--cream-light);
+  color: var(--forest);
+  box-shadow: 4px 4px 0 var(--cranberry);
+  text-align: left;
+}
+
+.npc-dialogue::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  bottom: 18px;
+  width: 12px;
+  height: 12px;
+  background: var(--cream-light);
+  border-left: 3px solid var(--brown);
+  border-bottom: 3px solid var(--brown);
+  transform: rotate(45deg);
+}
+
+.npc-name {
+  margin-bottom: 7px;
+  color: var(--cranberry);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.npc-text {
+  min-height: 48px;
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.npc-next {
+  margin-top: 7px;
+  color: var(--brown);
+  font-size: 9px;
+  text-align: right;
+}
+
+@media (max-width: 380px) {
+  .npc-area {
+    gap: 7px;
+  }
+
+  .reindeer {
+    flex-basis: 85px;
+    width: 85px;
+    height: 105px;
+  }
+
+  .npc-dialogue {
+    padding: 10px;
+  }
+
+  .npc-text {
+    font-size: 10px;
+  }
+}
+.letter {
+  padding: 18px 16px;
+  border: 2px solid var(--brown);
+  background: var(--cream-light);
+  color: var(--forest);
+  text-align: left;
+  font-size: 11px;
+  line-height: 2.1;
+  box-shadow: 3px 3px 0 var(--brown);
+}
+
+.letter p {
+  margin: 0 0 17px;
+}
+
+.letter-recipient {
+  color: var(--cranberry);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.letter-sign {
+  text-align: right;
+  color: var(--cranberry);
 }
 </style>
 </head>
 
 <body>
 
-<main class="app">
+<div class="snow-container" id="snow"></div>
 
-<div class="topline">
-  A LITTLE CHRISTMAS PROJECT · 2026
+<main class="app">
+  </div>
+
+  <section class="card" id="screen">
+<div class="eyebrow">
+  ✦ OFFICIAL CHRISTMAS NOTICE ✦
 </div>
 
-<section class="card" id="screen">
+<div class="tree">🎄</div>
 
-  <div class="tree">🎄</div>
+<h2 style="font-size:1.4rem;">
+  Christmas Invitation
+</h2>
 
-  <div class="eyebrow">
-    A SPECIAL INVITATION
-  </div>
+<div class="rule"></div>
 
-  <h1>December<br>24</h1>
+<div class="letter">
 
-  <p>
-    クリスマスイブに、<br>
-    <strong>二人で遊びに行かない？</strong>
+  <p class="letter-recipient">
+    松村燎 様
   </p>
 
-  <div class="math">
-    B = ⎡ 1　1 ⎤<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;⎣ 1　3 ⎦
-    &nbsp; det(B) = 2
-  </div>
-
-  <p class="sub">つまり、二人です。笑</p>
-
-  <div class="rule"></div>
-
   <p>
-    ちょっとした招待状を作ってみました。<br>
-    最後まで見てくれるとうれしいです 
+    ご平素よりお世話になっております。
   </p>
 
-  <button class="primary full"
-    onclick="showInvite()">
-    OPEN THE INVITATION ✉
-  </button>
+  <p>
+    早速ですが、43㎏が達成できなかった件に関しては大変申し訳ございません。
+    従って、次のJesus様の誕生日（24日・木）に謝罪させてください。
+    詳細の方法は当日にお知らせします。
+  </p>
 
-</section>
+  <p>
+    ですから、クリスマスにご参加いただけますでしょうかと、
+    もう一度伺いたいと思っております。
+    当日の活動はこの招待状に添付しておりますので、
+    最後までご覧いただけますと幸いです。
+  </p>
+
+  <p>
+    お忙しいところ恐縮ですが、
+    何卒よろしくお願い申し上げます。
+  </p>
+
+  <p class="letter-sign">
+    敬具<br>
+    こっちより
+  </p>
+
+</div>
+
+<div class="rule"></div>
+    
+    <button class="primary full" onclick="showInvite()">
+      OPEN THE INVITATION ✉
+    </button>
+  </section>
+
+  <!-- PIXEL REINDEER NPC -->
+  <div class="npc-area">
+
+    <div class="reindeer">
+      <svg viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg">
+        <!-- Antlers -->
+        <g fill="#c58b50">
+          <rect x="15" y="5" width="5" height="16"/>
+          <rect x="8" y="5" width="8" height="4"/>
+          <rect x="10" y="0" width="4" height="7"/>
+          <rect x="44" y="5" width="5" height="16"/>
+          <rect x="48" y="5" width="8" height="4"/>
+          <rect x="50" y="0" width="4" height="7"/>
+        </g>
+
+        <!-- Ears -->
+        <g fill="#8b4e2f">
+          <rect x="8" y="19" width="12" height="9"/>
+          <rect x="44" y="19" width="12" height="9"/>
+        </g>
+        <g fill="#e6a18a">
+          <rect x="11" y="21" width="6" height="4"/>
+          <rect x="47" y="21" width="6" height="4"/>
+        </g>
+
+        <!-- Head -->
+        <rect x="16" y="13" width="32" height="32" fill="#8b4e2f"/>
+        <rect x="20" y="9" width="24" height="5" fill="#8b4e2f"/>
+        <rect x="20" y="25" width="24" height="14" fill="#d9a16f"/>
+
+        <!-- Eyes -->
+        <rect x="24" y="27" width="4" height="5" fill="#2b1b16"/>
+        <rect x="36" y="27" width="4" height="5" fill="#2b1b16"/>
+
+        <!-- Nose -->
+        <rect x="29" y="34" width="6" height="5" fill="#c83243"/>
+
+        <!-- Expressions -->
+        <g id="npc-face-happy">
+          <rect x="28" y="41" width="8" height="2" fill="#5c311b"/>
+        </g>
+
+        <g id="npc-face-surprised" style="display:none">
+          <rect x="29" y="40" width="6" height="5" fill="#5c311b"/>
+        </g>
+
+        <g id="npc-face-worried" style="display:none">
+          <rect x="28" y="41" width="3" height="2" fill="#5c311b"/>
+          <rect x="33" y="41" width="3" height="2" fill="#5c311b"/>
+        </g>
+
+        <g id="npc-face-sad" style="display:none">
+          <rect x="28" y="42" width="3" height="2" fill="#5c311b"/>
+          <rect x="31" y="40" width="3" height="2" fill="#5c311b"/>
+          <rect x="34" y="42" width="3" height="2" fill="#5c311b"/>
+        </g>
+
+        <!-- Scarf -->
+        <rect x="17" y="45" width="30" height="6" fill="#a52f4b"/>
+        <rect x="38" y="49" width="7" height="10" fill="#a52f4b"/>
+        <rect x="19" y="45" width="26" height="2" fill="#d65b66"/>
+
+        <!-- Body -->
+        <rect x="20" y="51" width="24" height="17" fill="#8b4e2f"/>
+        <rect x="16" y="55" width="6" height="10" fill="#8b4e2f"/>
+        <rect x="42" y="55" width="6" height="10" fill="#8b4e2f"/>
+        <rect x="26" y="55" width="12" height="10" fill="#d9a16f"/>
+
+        <!-- Legs and hooves -->
+        <rect x="22" y="67" width="7" height="6" fill="#5c311b"/>
+        <rect x="35" y="67" width="7" height="6" fill="#5c311b"/>
+        <rect x="21" y="72" width="9" height="4" fill="#3d2923"/>
+        <rect x="34" y="72" width="9" height="4" fill="#3d2923"/>
+      </svg>
+    </div>
+
+    <div class="npc-dialogue">
+      <div class="npc-name">ウチハ　サスケ</div>
+      <div class="npc-text" id="npc-text">
+        メリークリスマス！招待状を開いてみて！
+      </div>
+      <div class="npc-next">✦ YOUR LITTLE GUIDE ✦</div>
+    </div>
+
+  </div>
 </main>
 
 <script>
+// =====================================
+// SNOWFALL
+// =====================================
+
+function createSnow() {
+  const snowContainer = document.getElementById("snow");
+
+  if (!snowContainer) return;
+
+  for (let i = 0; i < 80; i++) {
+    const snowflake = document.createElement("div");
+    snowflake.className = "snowflake";
+
+    const size = Math.random() * 4 + 2;
+
+    snowflake.style.width = size + "px";
+    snowflake.style.height = size + "px";
+    snowflake.style.left = Math.random() * 100 + "vw";
+    snowflake.style.animationDuration =
+      (Math.random() * 6 + 5) + "s";
+    snowflake.style.animationDelay =
+      (Math.random() * -10) + "s";
+
+    snowContainer.appendChild(snowflake);
+  }
+}
+
+createSnow();
+
+// =====================================
+// APP DATA
+// =====================================
 
 let noCount = 0;
 
@@ -504,18 +754,98 @@ let answers = {
 
 const screen = document.getElementById("screen");
 
+
 function render(html) {
   screen.innerHTML = html;
+
+  updateReindeer(html);
+
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
 }
+function updateReindeer(html) {
+  const dialogue = document.getElementById("npc-text");
 
+  if (!dialogue) return;
+
+  const faces = {
+    happy: document.getElementById("npc-face-happy"),
+    surprised: document.getElementById("npc-face-surprised"),
+    worried: document.getElementById("npc-face-worried"),
+    sad: document.getElementById("npc-face-sad")
+  };
+
+  let message = "メリークリスマス！招待状を開いてみて！";
+  let expression = "happy";
+
+  if (html.includes("NO · 1ST TIME")) {
+    message = "えっ！？まだチャンスはあるぞ！もう一度考えてみて！";
+    expression = "surprised";
+
+  } else if (html.includes("NO · 2ND TIME")) {
+    message = "ちょっと待って！本当に断るつもりなの！？";
+    expression = "worried";
+
+  } else if (html.includes("NO · 3RD TIME")) {
+    message = "ああ…残念だなぁ。でもメリークリスマス！なめてるの？";
+    expression = "sad";
+
+  } else if (html.includes("ちょっと a minute")) {
+    message = "おっ！ついに招待状の時間だ！　笑";
+    expression = "surprised";
+
+  } else if (html.includes("STEP 1 · DESTINATION")) {
+    message = "まずは行き先を決めよう！大阪かな？神戸かな？";
+
+  } else if (html.includes("STEP 2 · TIME")) {
+    message = "次は待ち合わせ時間だ！";
+
+  } else if (html.includes("CHRISTMAS QUEST")) {
+    message = "他には何やりたいの？地球を守るために、お願い、教えて！";
+    expression = "surprised";
+
+  } else if (html.includes("OUR CHRISTMAS PLAN")) {
+    message = "おお！クリスマスの予定が決まったね！鳳仙火の術！";
+
+  } else if (html.includes("FINAL STEP")) {
+    message = "最後にこのプロジェクトを採点してあげてね！";
+
+  } else if (html.includes("谢谢")) {
+    message = "最後まで遊んでくれてありがとう！では、LET'S PARTY!!!!
+    笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑笑
+      ";
+  }
+
+  setReindeerMessage(message, expression);
+}
+
+function setReindeerMessage(message, expression = "happy") {
+  const dialogue = document.getElementById("npc-text");
+
+  if (!dialogue) return;
+
+  dialogue.textContent = message;
+
+  const faces = {
+    happy: document.getElementById("npc-face-happy"),
+    surprised: document.getElementById("npc-face-surprised"),
+    worried: document.getElementById("npc-face-worried"),
+    sad: document.getElementById("npc-face-sad")
+  };
+
+  Object.entries(faces).forEach(([name, face]) => {
+    if (face) {
+      face.style.display = name === expression ? "block" : "none";
+    }
+  });
+}
+// =====================================
 // OPEN INVITATION
+// =====================================
 
 function showInvite() {
-
   noCount = 0;
 
   render(`
@@ -533,27 +863,25 @@ function showInvite() {
     </p>
 
     <div class="buttons">
-      <button class="primary"
-        onclick="yesRoute()">
-        YES 
+      <button class="primary" onclick="yesRoute()">
+        YES
       </button>
 
-      <button class="secondary"
-        onclick="noRoute()">
+      <button class="secondary" onclick="noRoute()">
         NO
       </button>
     </div>
   `);
 }
 
+// =====================================
 // NO ROUTE
+// =====================================
 
 function noRoute() {
-
   noCount++;
 
   if (noCount === 1) {
-
     render(`
       <div class="tree">🥺</div>
 
@@ -568,22 +896,17 @@ function noRoute() {
       <p>もう一度考えてください！</p>
 
       <div class="buttons">
-
-        <button class="primary"
-          onclick="yesRoute()">
-          YES 
+        <button class="primary" onclick="yesRoute()">
+          YES
         </button>
 
-        <button class="secondary"
-          onclick="noRoute()">
+        <button class="secondary" onclick="noRoute()">
           NO
         </button>
-
       </div>
     `);
 
   } else if (noCount === 2) {
-
     render(`
       <div class="tree">😭</div>
 
@@ -602,22 +925,17 @@ function noRoute() {
       <p>こっちをいじめないで！</p>
 
       <div class="buttons">
-
-        <button class="primary"
-          onclick="yesRoute()">
-          YES 
+        <button class="primary" onclick="yesRoute()">
+          YES
         </button>
 
-        <button class="secondary"
-          onclick="noRoute()">
+        <button class="secondary" onclick="noRoute()">
           NO
         </button>
-
       </div>
     `);
 
   } else {
-
     render(`
       <div class="tree">💔</div>
 
@@ -637,19 +955,18 @@ function noRoute() {
         最後まで遊んでくれてありがとう。
       </p>
 
-      <button class="secondary full"
-        onclick="showEvaluation()">
+      <button class="secondary full" onclick="showEvaluation()">
         PROJECT EVALUATION →
       </button>
     `);
-
   }
 }
 
+// =====================================
 // YES ROUTE
+// =====================================
 
 function yesRoute() {
-
   answers = {
     place: "",
     time: "",
@@ -668,41 +985,41 @@ function yesRoute() {
       Where would you like to go?
     </p>
 
-    <button class="option"
-      onclick="choosePlace('大阪',this)">
+    <button class="option" onclick="choosePlace('大阪', this)">
       🏙️ 大阪
     </button>
 
-    <button class="option"
-      onclick="choosePlace('神戸',this)">
+    <button class="option" onclick="choosePlace('神戸', this)">
       ⚓ 神戸
     </button>
 
-    <button class="secondary full"
-      onclick="showInvite()">
+    <button class="secondary full" onclick="showInvite()">
       ← 戻る
     </button>
   `);
 }
 
+// =====================================
 // CHOOSE PLACE
+// =====================================
 
 function choosePlace(place, el) {
-
   answers.place = place;
 
-  document.querySelectorAll(".option")
-    .forEach(b => b.classList.remove("selected"));
+  document.querySelectorAll(".option").forEach(button => {
+    button.classList.remove("selected");
+  });
 
   el.classList.add("selected");
 
   setTimeout(showTime, 180);
 }
 
+// =====================================
 // CHOOSE TIME
+// =====================================
 
 function showTime() {
-
   render(`
     <div class="eyebrow">
       STEP 2 · TIME
@@ -723,26 +1040,24 @@ function showTime() {
       <option>相談して決めよう！</option>
     </select>
 
-    <button class="primary full"
-      onclick="
-        answers.time =
-        document.getElementById('time').value;
-        showPlan();
-      ">
+    <button class="primary full" onclick="
+      answers.time = document.getElementById('time').value;
+      showPlan();
+    ">
       NEXT →
     </button>
 
-    <button class="secondary full"
-      onclick="yesRoute()">
+    <button class="secondary full" onclick="yesRoute()">
       ← BACK
     </button>
   `);
 }
 
+// =====================================
 // PLAN
+// =====================================
 
 function showPlan() {
-
   render(`
     <div class="pixel-plan">
 
@@ -751,7 +1066,7 @@ function showPlan() {
       </div>
 
       <div class="eyebrow">
-        STEP 3 · AFTER THE MOVIE
+        STEP 3 · PLAN R 
       </div>
 
       <h2 class="pixel-title">
@@ -759,7 +1074,7 @@ function showPlan() {
       </h2>
 
       <p class="pixel-subtitle">
-        BESIDE MOVIE, WHAT DO U WANNA DO?
+        BESIDE THE MOVIE, WHAT DO U WANNA DO?
       </p>
 
       <div class="pixel-instruction">
@@ -773,32 +1088,27 @@ function showPlan() {
       <div class="pixel-activities">
 
         <label class="pixel-option">
-          <input type="checkbox"
-            value="ご飯">
+          <input type="checkbox" value="ご飯">
           <span>🍽️ ご飯</span>
         </label>
 
         <label class="pixel-option">
-          <input type="checkbox"
-            value="カフェ">
+          <input type="checkbox" value="カフェ">
           <span>☕ カフェ</span>
         </label>
 
         <label class="pixel-option">
-          <input type="checkbox"
-            value="GYM">
-          <span>🚶 GYM</span>
+          <input type="checkbox" value="運動">
+          <span>🚶 運動</span>
         </label>
 
         <label class="pixel-option special">
-          <input type="checkbox"
-            value="知らん、何でもいい">
+          <input type="checkbox" value="知らん、何でもいい">
           <span>🎁 知らん、何でもいい</span>
         </label>
 
         <label class="pixel-option special">
-          <input type="checkbox"
-            value="特に何もしたくない">
+          <input type="checkbox" value="特に何もしたくない">
           <span>🌙 特に何もしたくない</span>
         </label>
 
@@ -816,8 +1126,7 @@ function showPlan() {
         id="food"
         placeholder="例：ケーキ、ラーメン、うどん…">
 
-      <button class="pixel-confirm"
-        onclick="confirmPlan()">
+      <button class="pixel-confirm" onclick="confirmPlan()">
         CONFIRM SELECTION ▶
       </button>
 
@@ -825,8 +1134,7 @@ function showPlan() {
         * Choose your next adventure!
       </p>
 
-      <button class="secondary full"
-        onclick="showTime()">
+      <button class="secondary full" onclick="showTime()">
         ← BACK
       </button>
 
@@ -835,9 +1143,11 @@ function showPlan() {
 
   setupActivityOptions();
 }
-  
-function setupActivityOptions() {
 
+// =====================================
+// ACTIVITY OPTIONS
+// =====================================
+function setupActivityOptions() {
   const checkboxes = document.querySelectorAll(
     '.pixel-option input[type="checkbox"]'
   );
@@ -848,13 +1158,10 @@ function setupActivityOptions() {
   ];
 
   checkboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", function() {
 
-    checkbox.addEventListener("change", function () {
-
-      // Hai lựa chọn đặc biệt không thể chọn cùng
-      // các hoạt động khác.
+      // Hai lựa chọn đặc biệt không thể chọn cùng lúc
       if (specialOptions.includes(this.value) && this.checked) {
-
         checkboxes.forEach(other => {
           if (other !== this) {
             other.checked = false;
@@ -862,25 +1169,56 @@ function setupActivityOptions() {
         });
 
       } else if (this.checked) {
-
-        // Chọn hoạt động bình thường thì bỏ chọn
-        // hai lựa chọn đặc biệt.
         checkboxes.forEach(other => {
           if (specialOptions.includes(other.value)) {
             other.checked = false;
           }
         });
+      }
 
+      // Reindeer reacts to the selected activity
+      const selected = Array.from(checkboxes)
+        .filter(item => item.checked)
+        .map(item => item.value);
+
+      if (selected.includes("知らん、何でもいい")) {
+
+        setReindeerMessage(
+          "じゃ、映画館から福岡まで走りましょう。",
+          "surprised"
+        );
+
+      } else if (selected.includes("特に何もしたくない")) {
+
+        setReindeerMessage(
+          "OK、じゃこっちはそっちをベトナムまで誘拐する。",
+          "worried"
+        );
+
+      } else if (selected.length > 0) {
+
+        setReindeerMessage(
+          "いいね！なかなか楽しそうなプランだね！",
+          "happy"
+        );
+
+      } else {
+
+        setReindeerMessage(
+          "他には何やりたい？楽しい冒険が待っているぞ！",
+          "surprised"
+        );
       }
 
     });
-
   });
 }
 
+// =====================================
+// CONFIRM PLAN
+// =====================================
 
 function confirmPlan() {
-
   const selected = Array.from(
     document.querySelectorAll(
       '.pixel-option input[type="checkbox"]:checked'
@@ -896,19 +1234,17 @@ function confirmPlan() {
 
   error.style.display = "none";
 
-  // Lưu hoạt động đã chọn
   answers.activity = selected.join("、");
-
-  // Lưu món ăn
   answers.food = document.getElementById("food").value;
 
-  // Chuyển sang màn hình tổng kết
   showSummary();
 }
+
+// =====================================
 // SUMMARY
+// =====================================
 
 function showSummary() {
-
   render(`
     <div class="tree">🎁</div>
 
@@ -921,12 +1257,12 @@ function showSummary() {
     <div style="
       text-align:left;
       background:#f8f1e9;
-      border-radius:14px;
+      border-radius:4px;
       padding:16px;
       line-height:2;
     ">
 
-     <strong>🎬 メインプラン：</strong>
+      <strong>🎬 メインプラン：</strong>
       映画を見る
       <br>
 
@@ -951,17 +1287,17 @@ function showSummary() {
       一緒に楽しいクリスマスにしましょう！
     </p>
 
-    <button class="primary full"
-      onclick="showEvaluation()">
+    <button class="primary full" onclick="showEvaluation()">
       NEXT → PROJECT EVALUATION
     </button>
   `);
 }
 
+// =====================================
 // EVALUATION
+// =====================================
 
 function showEvaluation() {
-
   render(`
     <div class="tree">⭐</div>
 
@@ -978,7 +1314,6 @@ function showEvaluation() {
     </p>
 
     <div class="rating">
-
       <input
         id="rating"
         type="range"
@@ -986,64 +1321,110 @@ function showEvaluation() {
         max="100"
         value="80"
         oninput="
-          document.getElementById('score')
-          .textContent=this.value
+          document.getElementById('score').textContent = this.value
         ">
 
       <strong>
         <span id="score">80</span>/100
       </strong>
-
     </div>
 
-    <button class="primary full"
-      onclick="finish()">
-      SUBMIT ♡
+    <button class="primary full" onclick="finish()">
+      SUBMIT 
     </button>
   `);
 }
 
+// =====================================
 // FINISH
+// =====================================
 
-function finish() {
-
-  const score =
-    document.getElementById("rating").value;
-
+async function finish(scoreValue = null) {
+  const score = scoreValue ?? document.getElementById("rating")?.value ?? "未評価";
   render(`
     <div class="tree">🎄</div>
-
-    <div class="eyebrow">
-      谢谢!!!!!
-    </div>
-
-    <h1>メリー<br>クリスマス！</h1>
-
-    <p>
-      プロジェクトを最後まで見てくれてありがとう！
-    </p>
-
-    <p class="sub">
-      評価：${score} / 100 点
-    </p>
-
-    <div class="rule"></div>
-
-    <p>
-      素敵なクリスマスになりますように。
-    </p>
-
-    <button class="secondary full"
-      onclick="showInvite()">
-      もう一度見る
-    </button>
+    <h1>送信中...</h1>
+    <p>ちょっと待ってね！</p>
   `);
-}
 
+  try {
+    const response = await fetch("https://formspree.io/f/xaejyryr", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: "Christmas Invitation - New Response",
+        place: answers.place,
+        time: answers.time,
+        activity: answers.activity,
+        food: answers.food,
+        rating: score
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("送信に失敗しました");
+    }
+    render(`
+      <div class="tree">🎄</div>
+
+      <h2 style= "font-size:2.5rem; margin: 20px 0;">
+        谢谢!!!!!
+      </h2>
+
+      <h1>メリー<br>クリスマス！</h1>
+
+      <p>
+        プロジェクトを最後まで見てくれてありがとう！
+      </p>
+
+      <p class="sub">
+        評価：${score} / 100 点
+      </p>
+
+      <div class="rule"></div>
+
+      <p>
+        素敵なクリスマスになりますように。
+      </p>
+
+      <p class="sub">
+        ✉ 回答を送信しました！
+      </p>
+
+      <button class="secondary full" onclick="showInvite()">
+        もう一度見る
+      </button>
+    `);
+
+  } catch (error) {
+    render(`
+      <div class="tree">🦌</div>
+
+      <h2>Oops!</h2>
+
+      <p>
+        回答を送信できませんでした。
+      </p>
+
+      <p class="sub">
+        もう一度試してみてね！
+      </p>
+
+      <button class="primary full"
+        onclick='finish(${JSON.stringify(String(score))})'>
+        RETRY ✉
+      </button>
+    `);
+  }
+}
+// =====================================
 // SAFE TEXT DISPLAY
+// =====================================
 
 function escapeHTML(text) {
-
   return String(text).replace(
     /[&<>"']/g,
     char => ({
@@ -1054,9 +1435,7 @@ function escapeHTML(text) {
       "'": "&#39;"
     }[char])
   );
-
 }
-
 </script>
 
 </body>
