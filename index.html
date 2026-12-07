@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1f3b2e">
+<title>Christmas Invitation 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+/* ROOT VARIABLES & PIXEL RESET */
+:root {
+  --cranberry: #7a1f2b;
+  --cranberry-dark: #4f121a;
+  --forest: #1f3b2e;
+  --forest-dark: #12241b;
+  --brown: #8b4e2f;
+  --brown-dark: #5c311b;
+  --cream: #f2e4d1;
+  --cream-light: #faf2e6;
+  --cream-dark: #dfd0bc;
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+}
+
+/* PIXEL CHRISTMAS PLAN */
+.pixel-plan {
+  background: transparent;
+  color: var(--forest);
+  border: 0;
+  padding: 0;
+  text-align: center;
+  box-shadow: none;
+}
+
+.pixel-label {
+  color: var(--cranberry);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.pixel-title {
+  color: var(--cranberry);
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+/* ... existing code ... -->
+.pixel-option:active {
+  transform: translate(2px, 2px);
+}
+
+.pixel-option:has(input:checked) {
+  background: #f5d8dc;
+  border-color: var(--cranberry);
+  box-shadow: 4px 4px 0 var(--cranberry-dark);
+}
+
+.pixel-option input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  background: var(--cream-light);
+  border: 3px solid var(--forest);
+  cursor: pointer;
+  position: relative;
+}
+
+.pixel-option input:checked {
+  background: var(--cranberry);
+  border-color: var(--cranberry-dark);
+}
+
+.pixel-option input:checked::after {
+/* ... existing code ... -->
+.pixel-confirm {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px 8px;
+  border: 3px solid var(--cranberry-dark);
+  background: var(--cranberry);
+  color: var(--cream-light);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-weight: bold;
+  font-size: 11px;
+  box-shadow: 4px 4px 0 var(--forest);
+  cursor: pointer;
+}
+
+.pixel-confirm:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--forest);
+}
+
+.pixel-error {
+  display: none;
+  color: var(--cranberry);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 9px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+/* ... existing code ... -->
+  background-image:
+    /* Crisp square pixel stars in cream & soft cranberry */
+    linear-gradient(#f2e4d1 0 0),
+    linear-gradient(#c85a68 0 0),
+    linear-gradient(#f2e4d1 0 0),
+
+    /* Pixel stepped snowy/cream ground with brown earth edge */
+    linear-gradient(
+      to bottom,
+      transparent 74%,
+      #8b4e2f 74%,
+      #8b4e2f 76%,
+      #dfd0bc 76%,
+      #dfd0bc 81%,
+      #f2e4d1 81%,
+      #f2e4d1 100%
+    ),
+
+    /* Pixel stepped deep forest & cranberry twilight sky */
+    linear-gradient(
+      to bottom,
+      #14271e 0%,
+      #14271e 28%,
+      #1f3b2e 28%,
+      #1f3b2e 54%,
+      #2c4e3e 54%,
+      #2c4e3e 68%,
+      #591922 68%,
+      #591922 74%,
+      transparent 74%
+    );
+
+  background-size:
+/* ... existing code ... -->
+.card {
+  background: var(--cream);
+  color: var(--forest);
+  border: 4px solid var(--brown);
+  padding: 28px 22px;
+  box-shadow:
+    6px 6px 0 var(--forest-dark),
+    10px 10px 0 var(--cranberry);
+  text-align: center;
+  position: relative;
+}
+/* ... existing code ... -->
+.eyebrow {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: .62rem;
+  line-height: 1.6;
+  letter-spacing: .12em;
+  color: var(--cranberry);
+  font-weight: 700;
+}
+
+h1 {
+  color: var(--cranberry);
+  font-family: "Press Start 2P", "DotGothic16", monospace;
+  font-size: 2rem;
+  line-height: 1.35;
+  margin: 16px 0;
+  text-shadow: 3px 3px 0 var(--cream-dark);
+}
+
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.5;
+  color: var(--cranberry);
+  margin: 12px 0;
+}
+/* ... existing code ... -->
+.primary {
+  background: var(--cranberry);
+  color: var(--cream-light);
+  border-color: var(--cranberry-dark);
+  box-shadow: 4px 4px 0 var(--forest);
+  flex: 1;
+}
+
+.primary:active {
+  box-shadow: 1px 1px 0 var(--forest);
+}
+/* ... existing code ... -->
+.option.selected {
+  background: #f5d8dc;
+  color: var(--cranberry-dark);
+  border: 3px solid var(--cranberry);
+  box-shadow: 4px 4px 0 var(--forest);
+}
+
+label {
+/* ... existing code ... -->
+input:focus, textarea:focus, select:focus {
+  border-color: var(--cranberry);
+  box-shadow: 3px 3px 0 var(--cranberry-dark);
+}
+
+textarea {
+/* ... existing code ... -->
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 26px;
+  background: var(--cranberry);
+  border: 3px solid var(--cranberry-dark);
+  box-shadow: 2px 2px 0 var(--forest);
+  cursor: pointer;
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 22px;
+  height: 26px;
+  background: var(--cranberry);
+  border: 3px solid var(--cranberry-dark);
+  box-shadow: 2px 2px 0 var(--forest);
+  cursor: pointer;
+}
+
+.rating strong {
+  color: var(--cranberry);
+  font-family: "Press Start 2P", monospace;
+  min-width: 86px;
+  font-size: .95rem;
+}
+/* ... existing code ... -->
+</body>
+</html>
